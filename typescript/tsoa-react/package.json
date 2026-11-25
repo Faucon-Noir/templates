@@ -1,0 +1,16 @@
+{
+	"name": "tsplate-workspace",
+	"private": true,
+	"scripts": {
+		"dev:backend": "pnpm --filter tsplate-backend run dev",
+		"dev:frontend": "pnpm --filter tsplate run dev",
+		"build": "pnpm --filter tsplate run build",
+		"lint": "pnpm --filter tsplate run lint",
+		"test": "pnpm --filter tsplate-backend run test",
+		"ci": "pnpm run ci:backend && pnpm run ci:frontend",
+		"ci:backend": "pnpm --filter tsplate-backend run test:ci",
+		"ci:frontend": "pnpm --filter tsplate run test:report && pnpm --filter tsplate run build",
+		"client:gen": "pnpm --filter tsplate run client:gen",
+		"tsoa:gen": "pnpm --filter tsplate-backend run tsoa:gen"
+	}
+}
